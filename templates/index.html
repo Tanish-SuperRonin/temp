@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Website Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="panel hero">
+            <div class="eyebrow">Cybersecurity AI</div>
+            <h1>Phishing Website Detection System</h1>
+            <p class="subtitle">
+                Paste a URL and let the model estimate whether it looks legitimate or phishing based on lexical and structural indicators.
+            </p>
+
+            <form id="scanForm" class="scan-form">
+                <label for="urlInput">Website URL</label>
+                <div class="input-row">
+                    <input
+                        id="urlInput"
+                        name="url"
+                        type="text"
+                        placeholder="Example: https://accounts.google.com/"
+                        required
+                    >
+                    <button type="submit">Analyze</button>
+                </div>
+            </form>
+
+            <div class="quick-links">
+                <button class="ghost sample-btn" data-url="https://github.com/">Safe sample</button>
+                <button class="ghost sample-btn" data-url="http://paypal.security.verify-user.top/login.php?session=8821">Phishing sample</button>
+            </div>
+        </section>
+
+        <section id="resultCard" class="panel result hidden">
+            <div class="result-top">
+                <div>
+                    <div class="eyebrow">Detection Result</div>
+                    <h2 id="resultLabel">Waiting for input</h2>
+                </div>
+                <div id="scoreBadge" class="badge" style="display: none;"></div>
+            </div>
+
+            <p id="resultUrl" class="result-url"></p>
+
+            <div class="score-grid">
+                <div class="metric">
+                    <strong>Safe Score</strong>
+                    <strong id="safeScore">0%</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
